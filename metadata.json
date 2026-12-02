@@ -1,0 +1,6 @@
+{
+  "name": "Locket beta",
+  "description": "Studio photobooth Android application with live CameraX capture, 200+ artistic frames, 20+ collage layouts, 300+ vector stickers, 30+ color filters, face detection, custom frame studio, printing, QR sharing, event management, and Gemini AI Studio Director.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

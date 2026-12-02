@@ -1,0 +1,173 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Studio user profile and synced studio brand settings",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional Google profile avatar URL"
+        },
+        "studioBrandName": {
+          "type": "string",
+          "description": "Studio branding text printed on exported photobooth frames"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "studioBrandName",
+        "createdAt",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "PersonalTemplate": {
+      "title": "PersonalTemplate",
+      "description": "User-uploaded personal photobooth template or custom design request (Frame, Layout, Sticker, Filter, or Request Brief)",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Personal template title"
+        },
+        "templateType": {
+          "type": "string",
+          "enum": ["FRAME", "LAYOUT", "STICKER", "FILTER", "REQUEST_BRIEF"],
+          "description": "Kind of personal template uploaded"
+        },
+        "category": {
+          "type": "string",
+          "description": "Theme or sticker category"
+        },
+        "requestNote": {
+          "type": "string",
+          "description": "Personal customization notes or event requirements"
+        },
+        "titleText": {
+          "type": "string",
+          "description": "Header or badge text rendered inside the template"
+        },
+        "subtitleText": {
+          "type": "string",
+          "description": "Secondary caption or event date subtitle"
+        },
+        "primaryHex": {
+          "type": "integer",
+          "description": "Primary ARGB color integer"
+        },
+        "accentHex": {
+          "type": "integer",
+          "description": "Accent or border ARGB color integer"
+        },
+        "textHex": {
+          "type": "integer",
+          "description": "Foreground typography ARGB color integer"
+        },
+        "rows": {
+          "type": "integer",
+          "description": "Grid row count for custom layouts (1..4)"
+        },
+        "cols": {
+          "type": "integer",
+          "description": "Grid column count for custom layouts (1..4)"
+        },
+        "slotShape": {
+          "type": "string",
+          "enum": ["RECT", "ARCH", "CIRCLE"],
+          "description": "Photo slot geometry"
+        },
+        "saturation": {
+          "type": "number",
+          "description": "Filter saturation multiplier"
+        },
+        "contrast": {
+          "type": "number",
+          "description": "Filter contrast multiplier"
+        },
+        "warmth": {
+          "type": "number",
+          "description": "Filter warmth offset"
+        },
+        "isFaceAccessory": {
+          "type": "boolean",
+          "description": "Whether a custom sticker acts as a face AR prop"
+        },
+        "imageBase64": {
+          "type": "string",
+          "description": "Optional compressed WebP/JPEG backdrop or sticker image encoded in Base64 (<= 240KB)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of upload"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last modification"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "templateType",
+        "category",
+        "requestNote",
+        "titleText",
+        "subtitleText",
+        "primaryHex",
+        "accentHex",
+        "textHex",
+        "rows",
+        "cols",
+        "slotShape",
+        "saturation",
+        "contrast",
+        "warmth",
+        "isFaceAccessory",
+        "createdAt",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Authenticated studio user profile and synced brand preferences"
+    },
+    "/users/{userId}/personal_templates/{templateId}": {
+      "schema": "PersonalTemplate",
+      "description": "Personal frames, layouts, stickers, filters, and custom request templates uploaded by the user"
+    }
+  }
+}
